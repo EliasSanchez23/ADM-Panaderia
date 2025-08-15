@@ -109,3 +109,4 @@ La aplicación frontend debería abrirse automáticamente en tu navegador en htt
 - **Pedidos**: Gestión de pedidos diarios con distinción entre mañana y tarde
 - **Productos**: Catálogo de productos con precios y detalles
 
+# ADM-Panaderia
