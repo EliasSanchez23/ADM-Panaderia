@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Eliminación</title>
+</head>
+<body>
+    <h1>Prueba de Funcionalidad de Eliminación</h1>
+    <div id="result"></div>
+    <button onclick="testDelete()">Probar Eliminación de Producto</button>
+    
+    <script>
+        async function testDelete() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Probando eliminación...';
+            
+            try {
+                // Primero obtener la lista de productos
+                const response = await fetch('http://localhost:5000/api/productos');
+                const productos = await response.json();
+                
+                if (productos.length === 0) {
+                    resultDiv.innerHTML = 'No hay productos para eliminar';
+                    return;
+                }
+                
+                const primerProducto = productos[0];
+                resultDiv.innerHTML = `Intentando eliminar producto: ${primerProducto.nombre} (ID: ${primerProducto.id})`;
+                
+                // Intentar eliminar el primer producto
+                const deleteResponse = await fetch(`http://localhost:5000/api/productos/${primerProducto.id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (deleteResponse.ok) {
+                    const result = await deleteResponse.json();
+                    resultDiv.innerHTML += `<br>✅ Eliminación exitosa: ${result.message}`;
+                } else {
+                    const error = await deleteResponse.json();
+                    resultDiv.innerHTML += `<br>❌ Error en eliminación: ${error.error}`;
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML += `<br>❌ Error de conexión: ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
